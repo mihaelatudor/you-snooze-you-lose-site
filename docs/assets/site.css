@@ -1,0 +1,52 @@
+/* Style A / CASH: flat colour, 1.5px ink borders, hard offset shadows. Lime = win, ember = cost. */
+@font-face { font-family: 'Bricolage'; src: url('fonts/BricolageGrotesque_800ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('fonts/Geist_500Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('fonts/Geist_700Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+
+:root {
+  --lime: #c7f73d; --ember: #ff5a1f; --ink: #0e0f0b; --cream: #f4f2eb;
+  --bg: #f4f2eb; --bg-alt: #edeae0; --fg: #0e0f0b; --body: #3d3c36; --muted: #6b6a63; --card: #fff; --line: #0e0f0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e0f0b; --bg-alt: #16170f; --fg: #f4f2eb; --body: #d9d6cc; --muted: #a3a197; --card: #1a1b14; --line: #f4f2eb; }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 52rem; padding: 0 1.25rem 3rem; background: var(--bg); color: var(--body);
+  font: 500 1rem/1.6 'Geist', system-ui, sans-serif; }
+a { color: var(--fg); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ember); }
+h1, h2, h3 { font-family: 'Bricolage', system-ui, sans-serif; font-weight: 800; color: var(--fg); line-height: 1.15; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 1.5rem 0 1rem; }
+h2 { font-size: 1.4rem; margin-top: 2.5rem; }
+h3 { font-size: 1.1rem; margin-top: 1.75rem; }
+strong { color: var(--fg); }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 800 1.1rem 'Bricolage', system-ui, sans-serif; }
+.lang { font-weight: 700; border: 1.5px solid var(--line); border-radius: 999px; padding: .25rem .8rem; text-decoration: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; padding-bottom: 1rem; border-bottom: 1.5px solid var(--line); }
+.tabs a { font-weight: 700; text-decoration: none; padding: .3rem .8rem; border: 1.5px solid transparent; border-radius: 999px; }
+.tabs a[aria-current="page"] { background: var(--lime); color: var(--ink); border-color: var(--ink); }
+.draft { margin: 1rem 0 0; padding: .6rem .9rem; background: var(--ember); color: #fff; font-weight: 700;
+  border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); }
+
+table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
+th, td { border: 1.5px solid var(--line); padding: .5rem .65rem; text-align: left; vertical-align: top; min-width: 8rem; }
+th { background: var(--lime); color: var(--ink); }
+td { background: var(--card); }
+code { font-size: .9em; }
+
+.hero { text-align: center; padding: 2rem 0 1rem; }
+.hero img { border-radius: 50%; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.hero p { font-size: 1.15rem; color: var(--fg); max-width: 30rem; margin: 0 auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+.card { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.25rem; background: var(--card);
+  border: 1.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink);
+  text-decoration: none; font: 800 1.15rem 'Bricolage', system-ui, sans-serif; transition: transform .1s, box-shadow .1s; }
+.card:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .hero img, .card, .draft { border-color: var(--line); }
+  .card { box-shadow: 5px 5px 0 var(--lime); }
+  .hero img { box-shadow: 6px 6px 0 var(--lime); }
+}
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1.5px solid var(--line); color: var(--muted); font-size: .9rem; }
