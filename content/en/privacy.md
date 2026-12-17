@@ -46,8 +46,9 @@ usually does not need one, but a lawyer should confirm.]
 
 ### 2.2 Data that stays on your phone
 
-The app stores these only on your phone. We do not receive them, and they are deleted when you
-uninstall the app:
+The app stores these only on your phone. We do not receive them. They are deleted when you
+uninstall the app or delete your account in the app. Only the money spent today stays until the
+end of the day, so the daily cap still protects you:
 
 - Your alarms: time, days, label, tone, vibration setting.
 - The photo you choose as an alarm background. The app copies it into its own storage. It needs

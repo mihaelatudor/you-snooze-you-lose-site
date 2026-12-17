@@ -32,6 +32,25 @@ function escapeHtml(text) {
   return text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
 }
 
+// On a phone, CSS shows each table row as a card. Each cell then needs its column name, so it is
+// copied from the header into a data-label attribute.
+function labelTableCells(html) {
+  return html.replace(/<table>[\s\S]*?<\/table>/g, (table) => {
+    const labels = [...table.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((match) =>
+      escapeHtml(match[1].replace(/<[^>]+>/g, '').trim()),
+    );
+    return table.replace(/<tr>([\s\S]*?)<\/tr>/g, (row, cells) => {
+      let column = 0;
+      const labelled = cells.replace(/<td([^>]*)>/g, (_cell, attributes) => {
+        const label = labels[column] ?? '';
+        column += 1;
+        return `<td${attributes} data-label="${label}">`;
+      });
+      return `<tr>${labelled}</tr>`;
+    });
+  });
+}
+
 // Links in the markdown are relative to a page folder (../terms/), so every page lives one level down.
 function layout({ lang, title, body, page, root }) {
   const strings = LANGS[lang];
@@ -97,7 +116,7 @@ for (const lang of Object.keys(LANGS)) {
     const markdown = readFileSync(`content/${lang}/${page}.md`, 'utf8');
     const title = markdown.match(/^# (.+)$/m)?.[1] ?? 'You Snooze, You Lose!';
     const root = lang === 'en' ? '../' : '../../';
-    write(`${OUT}/${prefix}${page}`, layout({ lang, title, body: marked.parse(markdown), page, root }));
+    write(`${OUT}/${prefix}${page}`, layout({ lang, title, body: labelTableCells(marked.parse(markdown)), page, root }));
   }
 }
 console.log('Built site into docs/');
