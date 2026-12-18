@@ -34,6 +34,19 @@ table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1re
 th, td { border: 1.5px solid var(--line); padding: .5rem .65rem; text-align: left; vertical-align: top; min-width: 8rem; }
 th { background: var(--lime); color: var(--ink); }
 td { background: var(--card); }
+
+/* Phones: each row becomes a card, and each value gets its column name above it. */
+@media (max-width: 640px) {
+  table, thead, tbody, tr, td { display: block; }
+  table { overflow: visible; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  tr { margin: 0 0 .8rem; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--line); padding: .7rem .85rem; }
+  td { border: 0; padding: .15rem 0; min-width: 0; background: none; }
+  td:first-child { font-weight: 700; padding-bottom: .35rem; }
+  td:not(:first-child)::before { content: attr(data-label); display: block; margin-top: .35rem;
+    font: 500 .7rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+}
 code { font-size: .9em; }
 
 .hero { text-align: center; padding: 2rem 0 1rem; }

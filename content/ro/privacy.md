@@ -48,8 +48,9 @@ aplicație mică de obicei nu are nevoie de unul, dar un avocat trebuie să conf
 
 ### 2.2 Date care rămân pe telefon
 
-Aplicația păstrează aceste date doar pe telefonul tău. Noi nu le primim, iar ele se șterg când
-dezinstalezi aplicația:
+Aplicația păstrează aceste date doar pe telefonul tău. Noi nu le primim. Ele se șterg când
+dezinstalezi aplicația sau îți ștergi contul din aplicație. Doar suma cheltuită azi rămâne până la
+sfârșitul zilei, ca limita zilnică să te protejeze în continuare:
 
 - Alarmele: ora, zilele, eticheta, tonul, vibrația.
 - Poza aleasă ca fundal de alarmă. Aplicația o copiază în spațiul ei de stocare. Are nevoie de
